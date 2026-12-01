@@ -351,11 +351,13 @@
       const done = items.filter((t) => t.done).length;
       count.textContent = `${done}/${items.length}`;
       bar.style.width = items.length ? `${(done / items.length) * 100}%` : "0%";
-      empty.hidden = items.length > 0;
-      if (items.length === 0) empty.hidden = false;
-      else if (done === items.length) {
+
+      if (items.length === 0) {
+        empty.textContent = "할 일을 하나 추가해 보세요 :)";
         empty.hidden = false;
+      } else if (done === items.length) {
         empty.textContent = "오늘 할 일을 모두 끝냈어요. 최고! 🎉";
+        empty.hidden = false;
       } else {
         empty.hidden = true;
       }
