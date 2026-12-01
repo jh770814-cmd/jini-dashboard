@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-02",
+    "updatedLabel": "2026년 12월 2일 (수) 오전 3:35",
+    "note": "매일 아침 브리핑에서 이 파일만 갱신하고 git push 하면 대시보드가 바뀝니다."
+  },
+  "blog": {
+    "name": "베카",
+    "url": "https://blog.naver.com/jh770814",
+    "current": {
+      "value": 410,
+      "label": "11/30 방문자",
+      "caption": "최근 기록 410명 · 하루 목표를 향해"
+    },
+    "goals": [
+      {
+        "id": "weekday",
+        "label": "주중 목표",
+        "target": 400,
+        "tone": "sky",
+        "hint": "월~금 하루 방문자"
+      },
+      {
+        "id": "weekend",
+        "label": "주말 목표",
+        "target": 500,
+        "tone": "peach",
+        "hint": "토·일 하루 방문자"
+      },
+      {
+        "id": "final",
+        "label": "최종 목표",
+        "target": 1000,
+        "tone": "mint",
+        "hint": "하루 방문자 1,000명"
+      }
+    ],
+    "records": [
+      { "date": "11/30", "value": 410 },
+      { "date": "11/29", "value": 639 },
+      { "date": "11/28", "value": 485 }
+    ],
+    "recentPosts": [
+      { "title": "코엑스 별마당 도서관 크리스마스", "tag": "서울·전시" },
+      { "title": "을지부대찌개", "tag": "서울·맛집" },
+      { "title": "팽팽닭발", "tag": "울산·맛집" },
+      { "title": "대종칼국수", "tag": "울산·맛집" }
+    ],
+    "badges": [
+      {
+        "platform": "디너의여왕",
+        "grade": "Silver",
+        "detail": "로컬 상위 6.9% · 전체 1.3%",
+        "icon": "🍽️"
+      },
+      {
+        "platform": "리뷰노트",
+        "grade": "95.8점",
+        "detail": "그급 등급",
+        "icon": "📝"
+      },
+      {
+        "platform": "슈퍼멤버스",
+        "grade": "상위 1.5%",
+        "detail": "레드 등급",
+        "icon": "⭐"
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "title": "안경공작소 야음점",
+      "type": "안경 협찬",
+      "due": "2026-12-03",
+      "status": "URL 등록 완료",
+      "state": "done",
+      "note": "리뷰 마감 · 포스팅 URL까지 등록"
+    },
+    {
+      "title": "정자참가자미",
+      "type": "맛집 체험단",
+      "due": "2026-12-04",
+      "status": "URL 등록 완료",
+      "state": "done",
+      "note": "리뷰 마감 · 포스팅 URL까지 등록"
+    },
+    {
+      "title": "레뷰(ciello) 울산 체험단",
+      "type": "체험단 신청",
+      "due": null,
+      "status": "신청 대기",
+      "state": "waiting",
+      "note": "선정 발표 기다리는 중"
+    },
+    {
+      "title": "와이리 부산 송정맨션 풀빌라",
+      "type": "숙박 체험",
+      "due": null,
+      "status": "일정 조율",
+      "state": "waiting",
+      "note": "골드 등급 · 숙박 일정 맞추는 중"
+    }
+  ],
+  "weather": {
+    "date": "2026-12-02",
+    "dateLabel": "12월 2일 (수)",
+    "observedAt": "03:35 기준",
+    "cities": [
+      {
+        "name": "서울",
+        "emoji": "🌥️",
+        "condition": "흐림, 밤부터 비",
+        "now": 3,
+        "feels": 4,
+        "high": 13,
+        "low": 3,
+        "precip": 39,
+        "overnight": "밤 비 71%",
+        "airGrade": "좋음",
+        "pm10": 25,
+        "pm25": 9,
+        "note": "얇은 코트 + 우산 챙기기"
+      },
+      {
+        "name": "울산",
+        "emoji": "🌤️",
+        "condition": "맑음, 저녁 약한 비",
+        "now": 7,
+        "feels": 6,
+        "high": 19,
+        "low": 6,
+        "precip": 40,
+        "overnight": "저녁 약한 비 57%",
+        "airGrade": "보통",
+        "pm10": 41,
+        "pm25": 27,
+        "note": "낮엔 포근, 저녁엔 우산"
+      }
+    ],
+    "attribution": {
+      "apple": "&#xF8FF; Weather",
+      "appleUrl": "https://developer.apple.com/weatherkit/data-source-attribution/",
+      "air": "AirKorea · 한국환경공단",
+      "airUrl": "https://www.airkorea.or.kr/"
+    }
+  },
+  "todosDefault": [
+    { "text": "오늘 블로그 1포스팅", "done": false },
+    { "text": "댓글 답글 달기", "done": false },
+    { "text": "리뷰노트 알림 확인", "done": false }
+  ],
+  "cheers": [
+    "오늘도 한 편이면 충분해요. 지니 님 페이스대로 🌿",
+    "기록이 쌓일수록 블로그는 더 단단해져요 ✨",
+    "마감 챙기고 커피 한 모금. 오늘도 잘하고 있어요 ☕",
+    "주말엔 사람이 몰려요. 금요일까지 한 편만 더! 📈",
+    "서울은 흐리고 울산은 맑아요. 어느 쪽이든 좋은 하루 🌤️",
+    "쉬는 것도 블로그의 일이에요. 오늘은 푹 쉬어도 좋아요 💙",
+    "1,000명은 결과일 뿐, 지금 이 기록이 진짜 자산이에요 🧡"
+  ]
+}
