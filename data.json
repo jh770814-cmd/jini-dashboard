@@ -1,16 +1,16 @@
 {
   "meta": {
     "updatedAt": "2026-12-02",
-    "updatedLabel": "2026년 12월 2일 (수) 오전 3:35",
+    "updatedLabel": "2026년 12월 2일 (수) 오전 8:20",
     "note": "매일 아침 브리핑에서 이 파일만 갱신하고 git push 하면 대시보드가 바뀝니다."
   },
   "blog": {
     "name": "베카",
     "url": "https://blog.naver.com/jh770814",
     "current": {
-      "value": 410,
-      "label": "11/30 방문자",
-      "caption": "최근 기록 410명 · 하루 목표를 향해"
+      "value": 406,
+      "label": "12/01 방문자",
+      "caption": "최근 기록 406명 · 하루 목표를 향해"
     },
     "goals": [
       {
@@ -36,9 +36,9 @@
       }
     ],
     "records": [
+      { "date": "12/01", "value": 406 },
       { "date": "11/30", "value": 410 },
-      { "date": "11/29", "value": 639 },
-      { "date": "11/28", "value": 485 }
+      { "date": "11/29", "value": 619 }
     ],
     "recentPosts": [
       { "title": "코엑스 별마당 도서관 크리스마스", "tag": "서울·전시" },
@@ -151,9 +151,9 @@
     }
   },
   "todosDefault": [
-    { "text": "오늘 블로그 1포스팅", "done": false },
-    { "text": "댓글 답글 달기", "done": false },
-    { "text": "리뷰노트 알림 확인", "done": false }
+    { "text": "미답변 댓글 2건 답글 달기", "done": false },
+    { "text": "오늘 블로그 포스팅 올리기", "done": false },
+    { "text": "리뷰노트 미확인 알림 확인", "done": false }
   ],
   "cheers": [
     "오늘도 한 편이면 충분해요. 지니 님 페이스대로 🌿",
