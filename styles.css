@@ -328,9 +328,9 @@ body {
   border-radius: 999px;
   transition: width 1.1s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
-.tone-sky > span { background: linear-gradient(90deg, #7cc3f2, #3d88bd); }
-.tone-peach > span { background: linear-gradient(90deg, #ffb894, #ec7a45); }
-.tone-mint > span { background: linear-gradient(90deg, #7fe0c0, #2f9d7c); }
+.tone-sky > .bar > span { background: linear-gradient(90deg, #7cc3f2, #3d88bd); }
+.tone-peach > .bar > span { background: linear-gradient(90deg, #ffb894, #ec7a45); }
+.tone-mint > .bar > span { background: linear-gradient(90deg, #7fe0c0, #2f9d7c); }
 .bar::after {
   content: "";
   position: absolute; inset: 0;
