@@ -501,7 +501,8 @@ body {
   justify-content: flex-end;
   flex-wrap: wrap;
 }
-.attribution a { color: var(--ink-mute); text-decoration: none; }
+.attribution a { color: var(--ink-mute); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
+.apple-mark { width: 9px; height: 11px; opacity: 0.75; }
 .attribution a:hover { text-decoration: underline; }
 
 /* 할 일 */

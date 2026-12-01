@@ -246,11 +246,7 @@
     });
 
     const attr = weather.attribution || {};
-    if (attr.apple && attr.appleUrl) {
-      const a = $("#appleAttr");
-      a.href = attr.appleUrl;
-      a.innerHTML = attr.apple;
-    }
+    if (attr.appleUrl) $("#appleAttr").href = attr.appleUrl;
     if (attr.air && attr.airUrl) {
       const a = $("#airAttr");
       a.href = attr.airUrl;
