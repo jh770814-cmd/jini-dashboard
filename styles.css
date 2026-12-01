@@ -477,6 +477,7 @@ body {
 .w-row b { color: var(--ink-soft); font-weight: 800; font-variant-numeric: tabular-nums; }
 .air {
   display: inline-flex; align-items: center; gap: 3px;
+  white-space: nowrap;
   font-size: 10.5px; font-weight: 800;
   padding: 1px 7px; border-radius: 999px;
 }

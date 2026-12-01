@@ -233,12 +233,16 @@
         row("강수", `${city.precip}%`)
       );
 
-      const air = el("div", "w-row");
-      air.append(el("span", null, "미세먼지"));
-      const chip = el("span", `air ${airClass(city.airGrade)}`.trim(),
-        `${city.airGrade} · PM10 ${city.pm10}`);
-      air.append(chip);
-      rows.append(air);
+      const airRow = (label, grade, value) => {
+        const r = el("div", "w-row");
+        r.append(el("span", null, label));
+        r.append(el("span", `air ${airClass(grade)}`.trim(), `${grade} ${value}`));
+        return r;
+      };
+      rows.append(
+        airRow("PM10", city.airGrade, city.pm10),
+        airRow("PM2.5", city.airGrade, city.pm25)
+      );
 
       card.append(top, temp, cond, rows);
       if (city.note) card.append(el("p", "w-note", city.note));
