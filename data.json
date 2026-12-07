@@ -1,16 +1,16 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07",
-    "updatedLabel": "2026년 12월 7일 (월) 오후 7:40",
+    "updatedAt": "2026-12-08",
+    "updatedLabel": "2026년 12월 8일 (화) 오전 8:25",
     "note": "매일 아침 브리핑에서 이 파일만 갱신하고 git push 하면 대시보드가 바뀝니다."
   },
   "blog": {
     "name": "베카",
     "url": "https://blog.naver.com/jh770814",
     "current": {
-      "value": 584,
-      "label": "12/06 공식 방문자",
-      "caption": "오늘 08:35 95명 · 누적 31,055명"
+      "value": 527,
+      "label": "12/07 공식 방문자",
+      "caption": "최근 7일 평균 469명"
     },
     "goals": [
       {
@@ -37,6 +37,10 @@
     ],
     "records": [
       {
+        "date": "12/07",
+        "value": 527
+      },
+      {
         "date": "12/06",
         "value": 584
       },
@@ -59,10 +63,6 @@
       {
         "date": "12/01",
         "value": 406
-      },
-      {
-        "date": "11/30",
-        "value": 410
       }
     ],
     "recentPosts": [
