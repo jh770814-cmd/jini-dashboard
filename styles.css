@@ -443,63 +443,6 @@ body {
 .status.done { color: #2f7f9d; background: #e0f3fb; }
 .status.waiting { color: #a98545; background: #fff4d9; }
 
-/* 날씨 */
-.weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.weather-card {
-  padding: 13px 13px 14px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(170deg, #ffffff, #f2fafe);
-  border: 1px solid rgba(169, 216, 251, 0.4);
-  box-shadow: var(--shadow-sm);
-}
-.weather-card .w-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.w-city { font-size: 13px; font-weight: 800; color: var(--ink); }
-.w-emoji { font-size: 20px; line-height: 1; }
-.w-temp {
-  margin: 6px 0 1px;
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  color: var(--sky-700);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.05;
-}
-.w-temp small { font-size: 13px; font-weight: 800; color: var(--sky-600); }
-.w-cond { margin: 0 0 9px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
-.w-rows { display: flex; flex-direction: column; gap: 5px; }
-.w-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--ink-mute); font-weight: 600; }
-.w-row b { color: var(--ink-soft); font-weight: 800; font-variant-numeric: tabular-nums; }
-.air {
-  display: inline-flex; align-items: center; gap: 3px;
-  white-space: nowrap;
-  font-size: 10.5px; font-weight: 800;
-  padding: 1px 7px; border-radius: 999px;
-}
-.air.good { color: #1f7fa8; background: #e0f4fd; }
-.air.normal { color: #2f9d7c; background: #e2f7ee; }
-.air.bad { color: #c96a3f; background: #ffeadc; }
-.w-note {
-  margin: 9px 0 0;
-  font-size: 10.5px;
-  color: #9a7f5f;
-  font-weight: 600;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(169, 216, 251, 0.5);
-}
-.attribution {
-  margin: 12px 1px 0;
-  font-size: 10px;
-  color: var(--ink-mute);
-  text-align: right;
-  display: flex;
-  gap: 5px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-.attribution a { color: var(--ink-mute); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
-.apple-mark { width: 9px; height: 11px; opacity: 0.75; }
-.attribution a:hover { text-decoration: underline; }
-
 /* 할 일 */
 .todo-progress {
   height: 6px;

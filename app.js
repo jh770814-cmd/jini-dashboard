@@ -40,13 +40,6 @@
     return "마감";
   };
 
-  const airClass = (grade) => {
-    if (!grade) return "";
-    if (grade === "좋음") return "good";
-    if (grade === "보통") return "normal";
-    return "bad";
-  };
-
   /* ---------- 렌더 ---------- */
 
   function renderHeader(data) {
@@ -195,61 +188,6 @@
     });
   }
 
-  function renderWeather(weather) {
-    const grid = $("#weatherGrid");
-    grid.innerHTML = "";
-    if (!weather) return;
-
-    if (weather.date) $("#weatherDate").textContent = weather.dateLabel || weather.date;
-
-    (weather.cities || []).forEach((city) => {
-      const card = el("div", "weather-card");
-
-      const top = el("div", "w-top");
-      top.append(el("span", "w-city", city.name || ""), el("span", "w-emoji", city.emoji || "🌤️"));
-
-      const temp = el("p", "w-temp");
-      temp.append(document.createTextNode(String(city.now)), el("small", null, "°"));
-
-      const cond = el("p", "w-cond", city.condition || "");
-
-      const rows = el("div", "w-rows");
-      const row = (label, value) => {
-        const r = el("div", "w-row");
-        r.append(el("span", null, label), el("b", null, value));
-        return r;
-      };
-      rows.append(
-        row("최고/최저", `${city.high}° / ${city.low}°`),
-        row("체감", `${city.feels}°`),
-        row("강수", `${city.precip}%`)
-      );
-
-      const airRow = (label, grade, value) => {
-        const r = el("div", "w-row");
-        r.append(el("span", null, label));
-        r.append(el("span", `air ${airClass(grade)}`.trim(), `${grade} ${value}`));
-        return r;
-      };
-      rows.append(
-        airRow("PM10", city.airGrade, city.pm10),
-        airRow("PM2.5", city.airGrade, city.pm25)
-      );
-
-      card.append(top, temp, cond, rows);
-      if (city.note) card.append(el("p", "w-note", city.note));
-      grid.append(card);
-    });
-
-    const attr = weather.attribution || {};
-    if (attr.appleUrl) $("#appleAttr").href = attr.appleUrl;
-    if (attr.air && attr.airUrl) {
-      const a = $("#airAttr");
-      a.href = attr.airUrl;
-      a.textContent = attr.air;
-    }
-  }
-
   /* ---------- 응원 문구 ---------- */
 
   function initCheers(cheers) {
@@ -378,7 +316,6 @@
       renderHeader(data);
       renderBlog(data.blog || {});
       renderCampaigns(data.campaigns || []);
-      renderWeather(data.weather);
       initCheers(data.cheers);
       initTodos(data.todosDefault);
     } catch (err) {

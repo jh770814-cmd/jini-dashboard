@@ -138,49 +138,6 @@
       "note": "골드 등급 · 숙박 일정 맞추는 중"
     }
   ],
-  "weather": {
-    "date": "2026-12-08",
-    "dateLabel": "2026년 12월 8일 (화)",
-    "observedAt": "08:30 기준",
-    "cities": [
-      {
-        "name": "서울",
-        "emoji": "🌧️",
-        "condition": "하루 종일 비 → 밤 갬",
-        "now": 7,
-        "feels": 6,
-        "high": 8,
-        "low": 7,
-        "precip": 100,
-        "overnight": "밤 갬 · 41% 이하",
-        "airGrade": "좋음",
-        "pm10": 7,
-        "pm25": 3,
-        "note": "오전~오후 비 79~86%, 17시 이후 갬 · 체감 6도 ☔"
-      },
-      {
-        "name": "울산",
-        "emoji": "🌦️",
-        "condition": "흐림 → 이슬비",
-        "now": 12,
-        "feels": 12,
-        "high": 14,
-        "low": 11,
-        "precip": 97,
-        "overnight": "밤 이슬비 · 49~54%",
-        "airGrade": "좋음",
-        "pm10": 9,
-        "pm25": 8,
-        "note": "오전·오후 이슬비 63~74%, 밤 21~23시 49~54% ☔"
-      }
-    ],
-    "attribution": {
-      "apple": "&#xF8FF; Weather",
-      "appleUrl": "https://developer.apple.com/weatherkit/data-source-attribution/",
-      "air": "AirKorea · 한국환경공단",
-      "airUrl": "https://www.airkorea.or.kr/"
-    }
-  },
   "todosDefault": [
     {
       "text": "커피그릿츠 새 댓글 1건 답글 달기",
