@@ -235,13 +235,15 @@
     if (!width || width < 120) width = 292;
     recordChartWidth = width;
 
-    const height = 172;
-    const padTop = 32;
-    const padBottom = 26;
+    const height = 180;
+    const padTop = 34;
+    const padBottom = 30;
     const plotH = height - padTop - padBottom;
     const baseY = padTop + plotH;
     const n = rows.length;
-    const slot = width / n;
+    const padX = Math.min(6, Math.round(width * 0.02));
+    const slot = (width - padX * 2) / n;
+    const centerOf = (i) => padX + slot * (i + 0.5);
     const barW = Math.max(13, Math.min(30, slot * 0.5));
     const niceMax = Math.max(100, Math.ceil((maxValue * 1.05) / 50) * 50);
     const yOf = (v) => baseY - (Math.min(v, niceMax) / niceMax) * plotH;
@@ -297,7 +299,7 @@
     const bars = svgNode("g");
     const points = [];
     rows.forEach((row, i) => {
-      const cx = slot * (i + 0.5);
+      const cx = centerOf(i);
       const top = yOf(row.value);
       const bh = Math.max(2, baseY - top);
       const isHot = i === n - 1 || row.highlight;
@@ -343,10 +345,10 @@
     /* 숫자 · 날짜 라벨 */
     const labels = svgNode("g");
     rows.forEach((row, i) => {
-      const cx = slot * (i + 0.5);
+      const cx = centerOf(i);
       const isHot = i === n - 1 || row.highlight;
       const label = row.value.toLocaleString("ko-KR");
-      const labelY = Math.max(12, points[i].y - 9);
+      const labelY = Math.max(13, points[i].y - 13);
 
       if (isHot) {
         const pillW = Math.max(30, label.length * 7.4 + 12);
@@ -378,7 +380,7 @@
       }
 
       const date = svgNode("text", {
-        x: String(r2(cx)), y: String(baseY + 18),
+        x: String(r2(cx)), y: String(baseY + 19),
         "text-anchor": "middle",
         "font-size": "10",
         "font-weight": i === n - 1 ? "800" : "600",
