@@ -21,7 +21,7 @@ assets/               방 그림과 앱 아이콘
 1. `data.json`에서 아래 값을 그날 것으로 바꿉니다.
    - `meta.updatedAt` `meta.updatedLabel` — 업데이트한 날짜/시각
    - `blog.current` — 최근 방문자 수와 기준일 (`records`에도 한 줄 추가)
-   - `blog.recentPosts` — 새로 발행한 글
+   - `blog.recentPosts` — 쓰지 않음 (최근 글 섹션 제거, `[]`로 두기)
    - `campaigns` — 마감일(`due`)과 상태(`status`, `state`: `done` / `waiting`)
    - `weather.cities` — 서울·울산의 오늘 기온·날씨·강수·미세먼지
    - `cheers` — 응원 문구(선택)
