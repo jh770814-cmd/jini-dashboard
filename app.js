@@ -129,14 +129,6 @@
       records.append(li);
     });
 
-    const posts = $("#postList");
-    posts.innerHTML = "";
-    (blog.recentPosts || []).forEach((p) => {
-      const li = el("li");
-      li.append(el("span", "tag", p.tag || ""), el("span", "title", p.title || ""));
-      posts.append(li);
-    });
-
     const badges = $("#badgeGrid");
     badges.innerHTML = "";
     (blog.badges || []).forEach((b) => {

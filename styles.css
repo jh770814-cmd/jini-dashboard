@@ -358,7 +358,7 @@ body {
 }
 
 .records { margin-top: 18px; }
-.record-list, .post-list {
+.record-list {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -377,30 +377,6 @@ body {
 .record-list li b { font-size: 13px; font-weight: 800; color: var(--rose-700); font-variant-numeric: tabular-nums; }
 .record-list li:first-child { background: #fff8e6; border-color: rgba(255, 214, 138, 0.5); }
 .record-list li:first-child b { color: #b47f22; }
-
-.posts { margin-top: 16px; }
-.post-list li {
-  display: flex; flex-direction: column; gap: 2px;
-  flex: 1 1 46%;
-  min-width: 140px;
-  padding: 9px 12px;
-  border-radius: 13px;
-  background: var(--card-strong);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-.post-list li span.tag {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--sky-600);
-  letter-spacing: 0.2px;
-}
-.post-list li span.title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.35;
-}
 
 .badges { margin-top: 16px; }
 .badge-grid { display: grid; gap: 7px; }
@@ -665,7 +641,6 @@ body {
   .app { padding-top: calc(26px + var(--safe-top)); gap: 16px; }
   .brand-text h1 { font-size: 21px; }
   .card { padding: 20px 20px 22px; }
-  .post-list li { flex: 1 1 45%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
