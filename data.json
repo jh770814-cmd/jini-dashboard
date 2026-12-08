@@ -128,14 +128,6 @@
       "status": "12/22 이후 일정 문의 중",
       "state": "waiting",
       "note": "메일 직접 제안 · 음료 2종 + 디저트 2종 (2인)"
-    },
-    {
-      "title": "와이리 부산 송정맨션 풀빌라",
-      "type": "숙박 체험",
-      "due": null,
-      "status": "일정 조율",
-      "state": "waiting",
-      "note": "골드 등급 · 숙박 일정 맞추는 중"
     }
   ],
   "todosDefault": [
