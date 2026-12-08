@@ -393,18 +393,18 @@ body {
 
 .rec-line {
   stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-  animation: lineDraw 1.25s cubic-bezier(0.35, 0.7, 0.3, 1) 0.25s forwards;
+  stroke-dashoffset: 0;
+  animation: lineDraw 1.25s cubic-bezier(0.35, 0.7, 0.3, 1) 0.25s backwards;
 }
 @keyframes lineDraw {
+  from { stroke-dashoffset: 900; }
   to { stroke-dashoffset: 0; }
 }
 
 .rec-dot {
-  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: dotIn 0.4s ease forwards;
+  animation: dotIn 0.4s ease backwards;
 }
 @keyframes dotIn {
   from { opacity: 0; transform: scale(0.4); }
@@ -412,8 +412,7 @@ body {
 }
 
 .rec-pill {
-  opacity: 0;
-  animation: pillIn 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) 0.55s forwards;
+  animation: pillIn 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) 0.55s backwards;
 }
 @keyframes pillIn {
   from { opacity: 0; transform: translateY(4px); }

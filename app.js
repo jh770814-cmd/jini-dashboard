@@ -276,8 +276,8 @@
       });
       defs.append(g);
     };
-    makeGrad("recBarFill", [["0", "#ff9dc2"], ["1", "#ffe2ee"]], true);
-    makeGrad("recBarHot", [["0", "#ff8f74"], ["1", "#ffd8c9"]], true);
+    makeGrad("recBarFill", [["0", "#ff8fb9"], ["1", "#ffdae9"]], true);
+    makeGrad("recBarHot", [["0", "#ff8a6f"], ["1", "#ffd3c2"]], true);
     makeGrad("recLine", [["0", "#ef7fa6"], ["1", "#e2658f"]], true);
     svg.append(defs);
 
