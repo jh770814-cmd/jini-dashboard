@@ -358,25 +358,67 @@ body {
 }
 
 .records { margin-top: 18px; }
-.record-list {
-  list-style: none;
+.records-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 0; padding: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
 }
-.record-list li {
-  display: flex; align-items: baseline; gap: 6px;
-  padding: 6px 11px;
-  border-radius: 11px;
-  background: rgba(255, 240, 247, 0.88);
-  border: 1px solid rgba(255, 188, 216, 0.40);
-  font-size: 11.5px;
-  color: var(--ink-soft);
+.records-head .mini-label { margin: 0; }
+.records-summary {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--rose-600);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.record-list li b { font-size: 13px; font-weight: 800; color: var(--rose-700); font-variant-numeric: tabular-nums; }
-.record-list li:first-child { background: #fff8e6; border-color: rgba(255, 214, 138, 0.5); }
-.record-list li:first-child b { color: #b47f22; }
+.record-chart { width: 100%; }
+.record-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.record-chart svg.no-anim * { animation: none !important; }
+.record-chart text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.record-chart .rec-num { letter-spacing: -0.2px; }
+.record-chart .rec-date { letter-spacing: 0.1px; }
+
+.rec-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: barGrow 0.75s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes barGrow {
+  from { transform: scaleY(0.02); opacity: 0.35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.rec-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: lineDraw 1.25s cubic-bezier(0.35, 0.7, 0.3, 1) 0.25s forwards;
+}
+@keyframes lineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.rec-dot {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotIn 0.4s ease forwards;
+}
+@keyframes dotIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+.rec-pill {
+  opacity: 0;
+  animation: pillIn 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) 0.55s forwards;
+}
+@keyframes pillIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
 
 .badges { margin-top: 16px; }
 .badge-grid { display: grid; gap: 7px; }

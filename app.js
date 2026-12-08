@@ -114,13 +114,7 @@
       });
     });
 
-    const records = $("#recordList");
-    records.innerHTML = "";
-    (blog.records || []).forEach((r) => {
-      const li = el("li");
-      li.append(el("span", null, r.date), el("b", null, `${Number(r.value).toLocaleString("ko-KR")}명`));
-      records.append(li);
-    });
+    renderRecordChart(blog.records);
 
     const badges = $("#badgeGrid");
     badges.innerHTML = "";
@@ -139,6 +133,277 @@
 
     const link = $(".text-link");
     if (blog.url) link.href = blog.url;
+  }
+
+  /* ---------- 최근 기록 그래프 ---------- */
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const r2 = (v) => Math.round(v * 100) / 100;
+
+  const svgNode = (tag, attrs) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach((k) => node.setAttribute(k, attrs[k]));
+    return node;
+  };
+
+  // 위쪽 모서리만 둥근 막대
+  const barPath = (x, y, bw, bh, r) => {
+    const rr = Math.max(0, Math.min(r, bw / 2, bh));
+    const bottom = y + bh;
+    return `M${r2(x)},${r2(bottom)}` +
+      `L${r2(x)},${r2(y + rr)}` +
+      `Q${r2(x)},${r2(y)} ${r2(x + rr)},${r2(y)}` +
+      `L${r2(x + bw - rr)},${r2(y)}` +
+      `Q${r2(x + bw)},${r2(y)} ${r2(x + bw)},${r2(y + rr)}` +
+      `L${r2(x + bw)},${r2(bottom)}Z`;
+  };
+
+  // 과장 없이 부드럽게 잇는 단조 3차 곡선
+  const smoothPath = (pts) => {
+    const n = pts.length;
+    if (n === 0) return "";
+    if (n === 1) return `M${r2(pts[0].x)},${r2(pts[0].y)}`;
+    if (n === 2) return `M${r2(pts[0].x)},${r2(pts[0].y)}L${r2(pts[1].x)},${r2(pts[1].y)}`;
+
+    const dx = [];
+    const slope = [];
+    for (let i = 0; i < n - 1; i++) {
+      dx[i] = pts[i + 1].x - pts[i].x;
+      slope[i] = (pts[i + 1].y - pts[i].y) / (dx[i] || 1);
+    }
+    const m = new Array(n);
+    m[0] = slope[0];
+    for (let i = 1; i < n - 1; i++) {
+      if (slope[i - 1] * slope[i] <= 0) {
+        m[i] = 0;
+      } else {
+        const w1 = 2 * dx[i] + dx[i - 1];
+        const w2 = dx[i] + 2 * dx[i - 1];
+        m[i] = (w1 + w2) / (w1 / slope[i - 1] + w2 / slope[i]);
+      }
+    }
+    m[n - 1] = slope[n - 2];
+
+    let d = `M${r2(pts[0].x)},${r2(pts[0].y)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const c1x = pts[i].x + dx[i] / 3;
+      const c1y = pts[i].y + (m[i] * dx[i]) / 3;
+      const c2x = pts[i + 1].x - dx[i] / 3;
+      const c2y = pts[i + 1].y - (m[i + 1] * dx[i]) / 3;
+      d += `C${r2(c1x)},${r2(c1y)} ${r2(c2x)},${r2(c2y)} ${r2(pts[i + 1].x)},${r2(pts[i + 1].y)}`;
+    }
+    return d;
+  };
+
+  let recordCache = [];
+  let recordChartWidth = 0;
+  let recordResizeTimer = 0;
+  let recordChartReady = false;
+
+  function renderRecordChart(records) {
+    const host = $("#recordChart");
+    if (!host) return;
+    if (Array.isArray(records)) recordCache = records;
+
+    const summary = $("#recordSummary");
+    const rows = (recordCache || [])
+      .map((r) => ({
+        date: String((r && r.date) || "").trim(),
+        value: Number(r && r.value),
+        highlight: !!(r && r.highlight),
+      }))
+      .filter((r) => r.date && Number.isFinite(r.value) && r.value >= 0);
+
+    host.innerHTML = "";
+    if (!rows.length) {
+      if (summary) summary.textContent = "";
+      recordChartWidth = 0;
+      return;
+    }
+
+    // data.json 은 최신순이므로 시간순(왼쪽 과거 → 오른쪽 최근)으로
+    rows.reverse();
+
+    const nums = rows.map((row) => row.value);
+    const maxValue = Math.max.apply(null, nums);
+    const avg = Math.round(nums.reduce((a, b) => a + b, 0) / nums.length);
+    if (summary) {
+      summary.textContent = `평균 ${avg.toLocaleString("ko-KR")} · 최고 ${maxValue.toLocaleString("ko-KR")}`;
+    }
+
+    let width = Math.round(host.getBoundingClientRect().width);
+    if (!width || width < 120) width = 292;
+    recordChartWidth = width;
+
+    const height = 172;
+    const padTop = 32;
+    const padBottom = 26;
+    const plotH = height - padTop - padBottom;
+    const baseY = padTop + plotH;
+    const n = rows.length;
+    const slot = width / n;
+    const barW = Math.max(13, Math.min(30, slot * 0.5));
+    const niceMax = Math.max(100, Math.ceil((maxValue * 1.05) / 50) * 50);
+    const yOf = (v) => baseY - (Math.min(v, niceMax) / niceMax) * plotH;
+
+    const svg = svgNode("svg", {
+      width: String(width),
+      height: String(height),
+      viewBox: `0 0 ${width} ${height}`,
+      role: "img",
+      "aria-label": `최근 ${n}일 하루 방문자 기록. ` +
+        rows.map((row) => `${row.date} ${row.value.toLocaleString("ko-KR")}명`).join(", ") + ".",
+    });
+    svg.setAttribute("class", "record-svg" + (recordChartReady ? " no-anim" : ""));
+
+    const title = svgNode("title");
+    title.textContent = `최근 ${n}일 하루 방문자 기록`;
+    svg.append(title);
+
+    /* 그라데이션 */
+    const defs = svgNode("defs");
+    const makeGrad = (id, stops, vertical) => {
+      const g = svgNode("linearGradient", {
+        id,
+        x1: "0", y1: "0",
+        x2: vertical ? "0" : "1",
+        y2: vertical ? "1" : "0",
+      });
+      stops.forEach(([offset, color]) => {
+        g.append(svgNode("stop", { offset, "stop-color": color }));
+      });
+      defs.append(g);
+    };
+    makeGrad("recBarFill", [["0", "#ff9dc2"], ["1", "#ffe2ee"]], true);
+    makeGrad("recBarHot", [["0", "#ff8f74"], ["1", "#ffd8c9"]], true);
+    makeGrad("recLine", [["0", "#ef7fa6"], ["1", "#e2658f"]], true);
+    svg.append(defs);
+
+    /* 가로 안내선 */
+    const grid = svgNode("g", { "aria-hidden": "true" });
+    for (let v = 200; v < niceMax; v += 200) {
+      grid.append(svgNode("line", {
+        x1: "6", x2: String(width - 6), y1: String(r2(yOf(v))), y2: String(r2(yOf(v))),
+        stroke: "rgba(190, 133, 160, 0.18)", "stroke-width": "1", "stroke-dasharray": "3 5",
+      }));
+    }
+    grid.append(svgNode("line", {
+      x1: "6", x2: String(width - 6), y1: String(baseY), y2: String(baseY),
+      stroke: "rgba(190, 133, 160, 0.30)", "stroke-width": "1",
+    }));
+    svg.append(grid);
+
+    /* 막대 */
+    const bars = svgNode("g");
+    const points = [];
+    rows.forEach((row, i) => {
+      const cx = slot * (i + 0.5);
+      const top = yOf(row.value);
+      const bh = Math.max(2, baseY - top);
+      const isHot = i === n - 1 || row.highlight;
+      const bar = svgNode("path", {
+        d: barPath(cx - barW / 2, baseY - bh, barW, bh, Math.min(7, barW / 2)),
+        fill: isHot ? "url(#recBarHot)" : "url(#recBarFill)",
+      });
+      bar.setAttribute("class", "rec-bar");
+      bar.style.animationDelay = `${100 + i * 55}ms`;
+      bars.append(bar);
+      points.push({ x: cx, y: baseY - bh });
+    });
+    svg.append(bars);
+
+    /* 꺾은선 + 점 */
+    const line = svgNode("path", {
+      d: smoothPath(points),
+      fill: "none",
+      stroke: "url(#recLine)",
+      "stroke-width": "2.4",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    });
+    line.setAttribute("class", "rec-line");
+    svg.append(line);
+
+    const dots = svgNode("g");
+    points.forEach((p, i) => {
+      const isLast = i === n - 1;
+      const dot = svgNode("circle", {
+        cx: String(r2(p.x)), cy: String(r2(p.y)),
+        r: isLast ? "4.6" : "3.4",
+        fill: isLast ? "#ee7597" : "#ffffff",
+        stroke: isLast ? "#ffffff" : "#e2658f",
+        "stroke-width": "2",
+      });
+      dot.setAttribute("class", "rec-dot");
+      dot.style.animationDelay = `${420 + i * 55}ms`;
+      dots.append(dot);
+    });
+    svg.append(dots);
+
+    /* 숫자 · 날짜 라벨 */
+    const labels = svgNode("g");
+    rows.forEach((row, i) => {
+      const cx = slot * (i + 0.5);
+      const isHot = i === n - 1 || row.highlight;
+      const label = row.value.toLocaleString("ko-KR");
+      const labelY = Math.max(12, points[i].y - 9);
+
+      if (isHot) {
+        const pillW = Math.max(30, label.length * 7.4 + 12);
+        labels.append(svgNode("rect", {
+          x: String(r2(cx - pillW / 2)), y: String(r2(labelY - 12)),
+          width: String(r2(pillW)), height: "17", rx: "8.5",
+          fill: "#f07a9b",
+          class: "rec-pill",
+        }));
+        const hotText = svgNode("text", {
+          x: String(r2(cx)), y: String(r2(labelY)),
+          "text-anchor": "middle",
+          "font-size": "11", "font-weight": "800",
+          fill: "#ffffff",
+          class: "rec-num",
+        });
+        hotText.textContent = label;
+        labels.append(hotText);
+      } else {
+        const num = svgNode("text", {
+          x: String(r2(cx)), y: String(r2(labelY)),
+          "text-anchor": "middle",
+          "font-size": "11", "font-weight": "700",
+          fill: "#8d3a5f",
+          class: "rec-num",
+        });
+        num.textContent = label;
+        labels.append(num);
+      }
+
+      const date = svgNode("text", {
+        x: String(r2(cx)), y: String(baseY + 18),
+        "text-anchor": "middle",
+        "font-size": "10",
+        "font-weight": i === n - 1 ? "800" : "600",
+        fill: i === n - 1 ? "#c0447a" : "#8b97a8",
+        class: "rec-date",
+      });
+      date.textContent = row.date;
+      labels.append(date);
+    });
+    svg.append(labels);
+
+    host.append(svg);
+    recordChartReady = true;
+  }
+
+  function watchRecordChart() {
+    const host = $("#recordChart");
+    if (!host || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      const width = Math.round(host.getBoundingClientRect().width);
+      if (!width || Math.abs(width - recordChartWidth) < 2) return;
+      clearTimeout(recordResizeTimer);
+      recordResizeTimer = setTimeout(() => renderRecordChart(), 160);
+    });
+    ro.observe(host);
   }
 
   function renderCampaigns(campaigns) {
@@ -318,6 +583,7 @@
       renderCampaigns(data.campaigns || []);
       initCheers(data.cheers);
       initTodos(data.todosDefault);
+      watchRecordChart();
     } catch (err) {
       console.error(err);
       $("#loadError").hidden = false;
