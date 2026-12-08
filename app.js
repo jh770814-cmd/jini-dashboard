@@ -348,7 +348,7 @@
       const cx = centerOf(i);
       const isHot = i === n - 1 || row.highlight;
       const label = row.value.toLocaleString("ko-KR");
-      const labelY = Math.max(13, points[i].y - 13);
+      const labelY = Math.max(isHot ? 17 : 13, points[i].y - (isHot ? 16 : 13));
 
       if (isHot) {
         const pillW = Math.max(30, label.length * 7.4 + 12);
