@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>베카의 서울 라운지</title>
+<meta name="description" content="12월 서울 3주 — 확정 일정과 협찬, 연말 빛축제, 성수 카페, 국물 맛집을 한 화면에 모은 베카의 서울 라운지.">
+<meta name="theme-color" content="#FBF5EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="서울 라운지">
+<link rel="manifest" href="seoul-lounge.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/seoul-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/seoul-icon-180.png">
+<style>
+  :root{
+    --bg:#FBF5EA;
+    --bg2:#F3EADA;
+    --card:#FFFDF7;
+    --ink:#2A2723;
+    --ink-soft:#5F574C;
+    --line:#E6DBC7;
+    --sky:#4EA8DE;
+    --sky-soft:#DCEFFA;
+    --sky-deep:#2C7BA8;
+    --apricot:#F2A15C;
+    --mint:#6FC2A0;
+    --coral:#E97A6B;
+    --shadow:0 10px 26px rgba(96,72,42,.10);
+    --shadow-soft:0 4px 12px rgba(96,72,42,.07);
+    --pin-bg:rgba(255,252,245,.94);
+    --pin-ink:#2A2723;
+    --bg-trans:rgba(251,245,234,.93);
+    --sky-line:rgba(78,168,222,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14171B;
+      --bg2:#1B2027;
+      --card:#1E232A;
+      --ink:#EDE7DC;
+      --ink-soft:#A9A59C;
+      --line:#2C323A;
+      --sky:#5FB6E8;
+      --sky-soft:#1E3A4A;
+      --sky-deep:#96D6F6;
+      --apricot:#E2934E;
+      --mint:#5EAE8E;
+      --coral:#E0715F;
+      --shadow:0 10px 26px rgba(0,0,0,.34);
+      --shadow-soft:0 4px 12px rgba(0,0,0,.24);
+      --pin-bg:rgba(24,28,34,.9);
+      --pin-ink:#F1EBE0;
+      --bg-trans:rgba(20,23,27,.93);
+      --sky-line:rgba(95,182,232,.45);
+    }
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 80% -10%, rgba(78,168,222,.16), rgba(78,168,222,0) 60%),
+      radial-gradient(90% 50% at 0% 0%, rgba(242,161,92,.16), rgba(242,161,92,0) 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{
+    width:100%;
+    max-width:780px;
+    margin:0 auto;
+    padding:18px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* ── header ───────────────────────────── */
+  .top{margin-bottom:14px}
+  .top__row{display:flex;align-items:center;gap:11px}
+  .mascot{width:44px;height:44px;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(78,168,222,.28))}
+  .eyebrow{
+    margin:0 0 1px;
+    font-family:Barlow Condensed,Pretendard,sans-serif;
+    font-size:11px;letter-spacing:.18em;color:var(--sky-deep);font-weight:600;
+  }
+  h1{
+    font-family:Jua,Pretendard,sans-serif;
+    font-size:26px;line-height:1.2;margin:0;font-weight:400;
+    letter-spacing:-.01em;
+  }
+  .lede{margin:9px 2px 0;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+  .asof{
+    margin:6px 2px 0;font-size:11.5px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:6px;
+  }
+  .asof::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);flex:0 0 auto}
+
+  /* ── 일정 미리보기 ───────────────────── */
+  .glance{
+    list-style:none;margin:14px 0 0;padding:0;
+    display:flex;gap:8px;overflow-x:auto;min-width:0;
+    scrollbar-width:none;
+  }
+  .glance::-webkit-scrollbar{display:none}
+  .glance li{
+    flex:0 0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:8px 12px 9px;
+    box-shadow:var(--shadow-soft);
+    min-width:104px;
+  }
+  .glance__d{display:block;font-family:Barlow Condensed,Pretendard,sans-serif;font-size:11px;letter-spacing:.06em;color:var(--sky-deep);font-weight:700}
+  .glance b{display:block;font-size:13px;font-weight:700;margin-top:1px}
+  .glance span.glance__s{display:block;font-size:11px;color:var(--ink-soft)}
+
+  /* ── hero ─────────────────────────────── */
+  .hero{margin:16px 0 0}
+  .frame{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    background:var(--bg2);
+  }
+  .frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;color:transparent;
+    background:linear-gradient(180deg, rgba(20,14,8,.16) 0%, rgba(20,14,8,0) 26%, rgba(20,14,8,0) 78%, rgba(20,14,8,.14) 100%);
+  }
+  .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .snow i{
+    position:absolute;top:-8%;
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(255,255,255,.85);
+    box-shadow:0 0 6px rgba(255,255,255,.7);
+    animation:fall var(--d) linear var(--delay) infinite;
+    opacity:.75;
+  }
+  @keyframes fall{
+    0%{transform:translate3d(0,0,0)}
+    100%{transform:translate3d(14px,120%,0)}
+  }
+
+  .pin{
+    position:absolute;z-index:3;
+    left:var(--x);top:var(--y);
+    transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.55);
+    background:var(--pin-bg);
+    color:var(--pin-ink);
+    font-family:Pretendard,sans-serif;
+    font-size:clamp(9.5px,2.55vw,12px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    box-shadow:0 5px 14px rgba(20,14,8,.26);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .pin:active{transform:translate(-50%,-50%) scale(.95)}
+  .pin__dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+  .pin--free .pin__dot{background:var(--mint)}
+  .pin--schedule .pin__dot{background:var(--apricot)}
+  .pin--cafe .pin__dot{background:var(--sky)}
+  .pin--food .pin__dot{background:var(--coral)}
+  .pin[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:transparent}
+
+  .hint{
+    margin:8px 2px 0;font-size:11.5px;color:var(--ink-soft);
+    display:flex;gap:5px;align-items:flex-start;
+  }
+  .hint b{color:var(--sky-deep);font-weight:700}
+
+  /* ── filters ──────────────────────────── */
+  .filters{
+    position:sticky;top:0;z-index:5;
+    margin:16px -16px 0;
+    padding:10px 16px 10px;
+    background:var(--bg-trans);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .chiprow{display:flex;gap:7px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:1px 0}
+  .chiprow::-webkit-scrollbar{display:none}
+  .chiprow + .chiprow{margin-top:7px}
+  .chip{
+    flex:0 0 auto;
+    padding:7px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.02em;
+    cursor:pointer;
+    box-shadow:var(--shadow-soft);
+    transition:background .14s ease,color .14s ease,border-color .14s ease;
+  }
+  .chip.is-on{
+    background:var(--sky);border-color:var(--sky);color:#04222F;
+    box-shadow:0 4px 12px rgba(78,168,222,.35);
+  }
+  .chip--fav.is-on{background:var(--coral);border-color:var(--coral);color:#3A150F}
+
+  /* ── list ─────────────────────────────── */
+  .result{
+    margin:14px 2px 2px;scroll-margin-top:84px;font-size:12px;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .result b{color:var(--ink);font-weight:700}
+  .group{margin-top:16px}
+  .group__h{
+    display:flex;align-items:center;gap:8px;
+    margin:0 2px 9px;
+    font-family:Jua,Pretendard,sans-serif;font-weight:400;
+    font-size:16px;letter-spacing:-.01em;
+  }
+  .group__h .bar{width:16px;height:3px;border-radius:2px;background:var(--sky)}
+  .group__n{
+    font-family:Barlow Condensed,Pretendard,sans-serif;
+    font-size:12px;color:var(--ink-soft);font-weight:700;letter-spacing:.04em;
+    margin-left:auto;
+  }
+  .grid{display:grid;gap:11px}
+
+  .card{
+    display:flex;flex-direction:column;gap:7px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:13px 14px 11px;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .card.is-hidden{display:none}
+  .card__top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .badge{
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+    padding:3px 8px;border-radius:999px;
+  }
+  .badge--schedule{background:var(--apricot);color:#3A2210}
+  .badge--free{background:var(--mint);color:#0F3325}
+  .badge--cafe{background:var(--sky);color:#04222F}
+  .badge--food{background:var(--coral);color:#3A150F}
+  .region{
+    font-size:10.5px;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:999px;padding:2px 8px;
+  }
+  .card__title{
+    font-family:Jua,Pretendard,sans-serif;font-weight:400;
+    font-size:17px;line-height:1.32;margin:0;letter-spacing:-.01em;
+  }
+  .card__sum{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink)}
+  .card__meta{margin:0;font-size:11.8px;line-height:1.5;color:var(--ink-soft)}
+  .card__tip{
+    margin:0;font-size:11.8px;line-height:1.6;color:var(--ink-soft);
+    background:var(--bg2);border-radius:10px;padding:8px 10px;
+  }
+  .card__foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:auto;padding-top:5px;
+  }
+  .map{
+    font-size:12.5px;font-weight:700;color:var(--sky-deep);
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+    padding-bottom:1px;
+  }
+  .fav{
+    width:40px;height:40px;flex:0 0 auto;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg2);
+    color:var(--ink-soft);
+    font-size:17px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:transform .12s ease,background .14s ease,color .14s ease,border-color .14s ease;
+  }
+  .fav:active{transform:scale(.9)}
+  .fav[aria-pressed="true"]{
+    background:#FFE7E1;border-color:var(--coral);color:#DD4F39;
+  }
+  @media (prefers-color-scheme: dark){
+    .fav[aria-pressed="true"]{background:#3A211E;border-color:var(--coral);color:#FF8E79}
+  }
+
+  .empty{
+    display:none;
+    margin-top:18px;padding:22px 18px;
+    text-align:center;
+    background:var(--card);border:1px dashed var(--line);border-radius:18px;
+  }
+  .empty.is-on{display:block}
+  .empty p{margin:8px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+  .foot{
+    margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .foot p{margin:0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .ask-note{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 14px;border-radius:999px;
+    background:var(--sky-soft);color:var(--sky-deep);
+    font-size:12px;font-weight:700;
+    border:1px solid var(--sky-line);
+  }
+  .back{
+    align-self:flex-start;
+    font-size:12px;font-weight:700;color:var(--sky-deep);
+    text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;
+  }
+
+  @media (min-width:820px){
+    .wrap{padding:26px 24px calc(34px + env(safe-area-inset-bottom))}
+    h1{font-size:30px}
+    .grid{grid-template-columns:1fr 1fr}
+    .filters{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+    .card__title{font-size:17.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snow i{animation:none;opacity:.35}
+    .pin,.fav{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top__row">
+      <svg class="mascot" viewBox="0 0 64 64" role="img" aria-label="하늘색 마스코트">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8FD3F4"/>
+            <stop offset="1" stop-color="#4EA8DE"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 6c12.7 0 21 8.6 21 20.5 0 8.2-3.6 14.6-9.6 18.1 1.4 4 3.5 7.1 6.2 9.4-5.2 1.2-9.8.2-13.4-2.1-1.4.2-2.8.3-4.2.3-12.7 0-21-8.6-21-20.5S19.3 6 32 6Z" fill="url(#body)"/>
+        <ellipse cx="25" cy="28" rx="2.6" ry="3.1" fill="#1B4A66"/>
+        <ellipse cx="39" cy="28" rx="2.6" ry="3.1" fill="#1B4A66"/>
+        <path d="M28.5 35.5c2.2 2.1 4.8 2.1 7 0" stroke="#1B4A66" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="36" r="3.1" fill="#F2A15C" opacity=".65"/>
+        <circle cx="44" cy="36" r="3.1" fill="#F2A15C" opacity=".65"/>
+      </svg>
+      <div>
+        <p class="eyebrow">BECA · SEOUL LOUNGE</p>
+        <h1>베카의 서울 라운지</h1>
+      </div>
+    </div>
+    <p class="lede">12월 22일쯤 상경해서 3주 — 눈 내리는 서울을 보며 갈 곳을 모아 두는 라운지. 확정된 일정부터 연말 빛축제, 성수 카페, 국물 맛집까지 한 화면에.</p>
+    <p class="asof">2026.12.10 기준 정리 · 기간과 영업시간은 방문 전에 한 번 더 확인하기</p>
+  </header>
+
+  <ul class="glance">
+    <li><span class="glance__d">12/28 월 · 오후 2시</span><b>샤넬 팝업</b><span class="glance__s">성수 · 예약 완료</span></li>
+    <li><span class="glance__d">12/16</span><b>코리아나호텔</b><span class="glance__s">리뷰 발행 후 신청</span></li>
+    <li><span class="glance__d">12월 말~1월 초</span><b>피롤츠커피</b><span class="glance__s">일정 조율 중</span></li>
+  </ul>
+
+  <section class="hero">
+    <div class="frame" id="frame">
+      <img src="assets/seoul-cover.jpg" alt="창밖으로 눈 내리는 남산타워와 한강이 보이는 따뜻한 라운지 일러스트">
+      <div class="snow" id="snow" aria-hidden="true"></div>
+      <button class="pin pin--free" type="button" data-jump="free" style="--x:28%;--y:19%" aria-pressed="false">
+        <span class="pin__dot"></span>무료 전시·팝업
+      </button>
+      <button class="pin pin--schedule" type="button" data-jump="schedule" style="--x:61%;--y:57%" aria-pressed="false">
+        <span class="pin__dot"></span>내 일정·협찬
+      </button>
+      <button class="pin pin--cafe" type="button" data-jump="cafe" style="--x:16%;--y:71%" aria-pressed="false">
+        <span class="pin__dot"></span>서울 카페
+      </button>
+      <button class="pin pin--food" type="button" data-jump="food" style="--x:70%;--y:91%" aria-pressed="false">
+        <span class="pin__dot"></span>서울 맛집
+      </button>
+    </div>
+    <p class="hint"><b>라운지 안 핀</b>을 눌러도 아래 목록이 그 카테고리로 바뀌어. 지역 칩과 같이 쓰면 더 좁혀져.</p>
+  </section>
+
+  <div class="filters">
+    <div class="chiprow" role="group" aria-label="지역">
+      <button class="chip is-on" type="button" data-region="all">서울 전체</button>
+      <button class="chip" type="button" data-region="seongsu">성수·건대</button>
+      <button class="chip" type="button" data-region="myeongdong">명동·시청</button>
+      <button class="chip" type="button" data-region="jongno">광화문·종로</button>
+      <button class="chip" type="button" data-region="jamsil">강남·잠실</button>
+    </div>
+    <div class="chiprow" role="group" aria-label="카테고리">
+      <button class="chip is-on" type="button" data-cat="all">전체</button>
+      <button class="chip" type="button" data-cat="schedule">내 일정·협찬</button>
+      <button class="chip" type="button" data-cat="free">무료 전시·팝업</button>
+      <button class="chip" type="button" data-cat="cafe">카페</button>
+      <button class="chip" type="button" data-cat="food">맛집</button>
+      <button class="chip chip--fav" type="button" data-cat="fav">❤️ 찜한 곳</button>
+    </div>
+  </div>
+
+  <p class="result" aria-live="polite"><span><b id="count">0</b>곳 보이는 중</span><span id="state">서울 전체 · 전체</span></p>
+
+  <!-- ───────── 내 일정·협찬 ───────── -->
+  <section class="group" data-group="schedule">
+    <h2 class="group__h"><span class="bar"></span>내 일정·협찬<span class="group__n">0</span></h2>
+    <div class="grid">
+
+      <article class="card" data-cat="schedule" data-region="seongsu" data-id="chanel">
+        <div class="card__top">
+          <span class="badge badge--schedule">내 일정</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">❄️ 샤넬 홀리데이 팝업</h3>
+        <p class="card__sum">생모리츠의 겨울을 옮긴 산장 라운지 + 스노우 룸 + 스키 포토부스. 12/28(월) 오후 2시 예약 완료.</p>
+        <p class="card__meta">📍 성수이로7가길 9 · 무료 입장 · 11:00~20:00 (막입장 19:30) · 12/31까지 · 성수역 3번 출구 도보 6분</p>
+        <p class="card__tip">💡 스노우 룸은 향과 영상이 어두운 공간이라 GIF·15초 클립이 제일 잘 나와. 스키 포토부스는 몸의 움직임에 반응해서 사진이 찍히니까 옆에서 연속으로 눌러 주면 좋아. 예약 2시면 11시~12시에 성수 카페 한 곳 먼저 들렀다 가는 동선이 편해.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/샤넬%20홀리데이%20팝업" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="chanel" aria-pressed="false" aria-label="샤넬 홀리데이 팝업 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="schedule" data-region="myeongdong" data-id="pirultz">
+        <div class="card__top">
+          <span class="badge badge--schedule">내 협찬</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">☕ 피롤츠커피하우스</h3>
+        <p class="card__sum">첫 오가닉 협찬 — 음료 2종 + 디저트 2종. 회현점·시청점 중에서 일정 조율 중.</p>
+        <p class="card__meta">📍 회현점 중구 퇴계로10길 6 2층 / 시청점 중구 세종대로18길 10 2층 · 11:30~22:00</p>
+        <p class="card__tip">💡 시그니처는 비엔나커피와 카라멜 푸딩, 쌍화차·초코퍼지도 유명해. 다방 감성 인테리어라 창가 자리 사진이 잘 나와. 회현점은 금요일 휴무로 안내된 곳이 있어 날짜 잡을 때 한 번 확인하고, 글에는 두 지점 위치와 영업시간을 같이 적으면 검색에 좋아.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/피롤츠커피하우스%20회현점" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="pirultz" aria-pressed="false" aria-label="피롤츠커피하우스 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="schedule" data-region="myeongdong" data-id="wiry">
+        <div class="card__top">
+          <span class="badge badge--schedule">신청 예정</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">🏨 와이리 코리아나호텔</h3>
+        <p class="card__sum">시청·광화문 사이. 12/16 팔레드시즈 리뷰 발행한 뒤에 신청하기로 한 숙박.</p>
+        <p class="card__meta">📍 서울 중구 · 슈페리얼 트윈 1박 50,000원~ (골드 전용) · 12/28(월) 가능 확인</p>
+        <p class="card__tip">💡 팔레드시즈 후기를 12/24 마감 전에 먼저 올려야 다음 숙박이 붙어. 남편과 2인으로 신청하고, 체크인은 샤넬 팝업(12/28 오후 2시)이 끝난 3시 이후로 잡으면 하루에 다 해결돼. 후기는 대표글 후보니까 사진 20장 이상으로.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/코리아나호텔" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="wiry" aria-pressed="false" aria-label="와이리 코리아나호텔 찜하기">♥</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────── 무료 전시·팝업 ───────── -->
+  <section class="group" data-group="free">
+    <h2 class="group__h"><span class="bar"></span>무료 전시·팝업·축제<span class="group__n">0</span></h2>
+    <div class="grid">
+
+      <article class="card" data-cat="free" data-region="jongno" data-id="lantern">
+        <div class="card__top">
+          <span class="badge badge--free">무료 축제</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🏮 2026 서울빛초롱축제</h3>
+        <p class="card__sum">청계광장에서 삼일교까지 1.2km를 한지 등과 미디어아트로 채운 야간 축제. 올해 주제는 '서울의 낭만: 빛의 교향곡'.</p>
+        <p class="card__tip">💡 12/11~1/31 · 18:00~23:00 · 무료, 예약 없이 걸어서 관람. 4개 구역 중 3구역 '네온 소나타'의 100m 빛 터널이 사진 명소. 하천 바닥을 걷는 구조라 광장보다 2~3도 더 추워 — 핫팩 챙겨. 광화문역 5번 출구 도보 2분.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/청계광장" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="lantern" aria-pressed="false" aria-label="서울빛초롱축제 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="jongno" data-id="gwanghwamun-light">
+        <div class="card__top">
+          <span class="badge badge--free">무료 축제</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">✨ 2026 서울라이트 광화문</h3>
+        <p class="card__sum">광화문을 캔버스로 한 미디어파사드 6편 + 빛 조형물 4점. 주제는 '윤슬: 시간의 수면'.</p>
+        <p class="card__tip">💡 12/11~1/10 · 18:00~23:00 · 무료. 미디어파사드는 매시 20분·50분에 상영(1/3까지). 30m 윤슬 터널과 바닥 라이팅이 포인트. 12/31 22:00부터 신년 카운트다운이 열려 그날은 사람이 아주 많아. 운영 시간은 공지에 따라 조정될 수 있으니 그날 저녁에 한 번 확인해.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/광화문광장" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="gwanghwamun-light" aria-pressed="false" aria-label="서울라이트 광화문 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="jongno" data-id="gw-market">
+        <div class="card__top">
+          <span class="badge badge--free">무료 마켓</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🎄 2026 광화문 마켓</h3>
+        <p class="card__sum">'시간이 멈춘 산타마을' — 15m 대형 트리와 32개 마켓 부스, 7개국 글로벌 마켓.</p>
+        <p class="card__tip">💡 12/11~1/10 · 일~목 17:30~22:00, 금·토 22:30까지 · 입장 무료. 안내 책자로 스탬프 투어를 다 채우면 루돌프 회전목마 무료 탑승. 광화문역 9번 출구에서 바로. 먹거리 값을 생각하면 저녁 한 끼는 여기서 해결해도 돼.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/세종로공원" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="gw-market" aria-pressed="false" aria-label="광화문 마켓 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="myeongdong" data-id="ddp">
+        <div class="card__top">
+          <span class="badge badge--free">무료 축제</span>
+          <span class="region">을지로·동대문</span>
+        </div>
+        <h3 class="card__title">🎁 서울라이트 DDP 2026 겨울</h3>
+        <p class="card__sum">222m DDP 외벽이 거대한 크리스마스 선물 상자로. 카카오프렌즈·해치 미디어파사드 5편.</p>
+        <p class="card__tip">💡 12/17~12/31 · 18:00~22:00 (금·토와 24·25일은 23시까지) · 무료. 30분마다 반복 상영이라 시간 맞춰 가면 한 바퀴 다 봐. 12/31엔 장기하 공연 + 카운트다운 + 불꽃쇼. 을지로 281, 동대문역사문화공원역 1번 출구.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/동대문디자인플라자" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="ddp" aria-pressed="false" aria-label="서울라이트 DDP 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="seongsu" data-id="stranger">
+        <div class="card__top">
+          <span class="badge badge--free">무료 팝업</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">👾 기묘한 이야기 10주년 팝업</h3>
+        <p class="card__sum">넷플릭스 '기묘한 이야기' 공식 팝업. 1층은 극 중 공간 콘셉트 카페와 가챠, 2층은 스탬프 투어와 굿즈숍.</p>
+        <p class="card__tip">💡 12/4~2027.2.1 · 11:00~21:00 · 무료. 1층은 자유 입장이라 사진만 찍기 좋고, 2층은 회차당 50명만 들여보내서 FAVY 예약이나 현장 대기가 필요해. 성수역 3번 출구 도보 5분 — 샤넬 팝업(12/28)과 같은 날 묶어도 됨.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/렉트커먼즈%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="stranger" aria-pressed="false" aria-label="기묘한 이야기 팝업 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="seongsu" data-id="quern">
+        <div class="card__top">
+          <span class="badge badge--free">무료 팝업</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🕯️ 쿠에른 홀리데이 팝업</h3>
+        <p class="card__sum">레더 브랜드 쿠에른이 성수이로 복합공간을 홀리데이 빌리지로. 테라스 트리 마을 + 윈터 컬렉션 전시.</p>
+        <p class="card__tip">💡 12/1~1/17 · 10:00~22:00 · 무료, 예약 없이 입장. 밤 10시까지 열어서 다른 팝업이 닫은 뒤에 들르기 좋아. 카페씨떼 스페셜 핫초콜릿이 있고, 해 질 무렵 테라스 트리 불이 제일 예뻐.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/쿠에른%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="quern" aria-pressed="false" aria-label="쿠에른 홀리데이 팝업 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="free" data-region="jongno" data-id="zero">
+        <div class="card__top">
+          <span class="badge badge--free">무료 전시</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🏺 제로 ZERO: 민속의 길에서 만난 북한</h3>
+        <p class="card__sum">국립민속박물관 특별전. 북한 지역 민속자료 346점과 해주항아리 88점을 쌓아 올린 대형 수장타워.</p>
+        <p class="card__tip">💡 8/12~2027.2.14 · 09:00~17:00 (입장 마감 16:00) · 무료 (경복궁 관람료 별도) · 월요일도 개관. 12월은 5시에 닫으니 오후 일정은 4시 전에. 경복궁역 5번 출구 도보 14분, 서촌 카페와 묶기 좋아.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/국립민속박물관" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="zero" aria-pressed="false" aria-label="제로 ZERO 전시 찜하기">♥</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────── 카페 ───────── -->
+  <section class="group" data-group="cafe">
+    <h2 class="group__h"><span class="bar"></span>서울 카페<span class="group__n">0</span></h2>
+    <div class="grid">
+
+      <article class="card" data-cat="cafe" data-region="seongsu" data-id="onion">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🧱 어니언 성수</h3>
+        <p class="card__sum">1970년대 금속공장을 그대로 살린 성수 재생 카페의 원조. 부서진 벽면과 높은 천장, 루프탑.</p>
+        <p class="card__tip">💡 아차산로9길 8 · 08:00~22:00(주말 09:00~) · 아메리카노 5,500원, 팡도르 6,000~7,000원. 빵은 오후에 품절되니 오전 방문. 성수역 2번 출구 도보 3분. 샤넬 팝업 2시 예약 전에 11시에 여기서 시작하면 딱이야.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/어니언%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="onion" aria-pressed="false" aria-label="어니언 성수 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="seongsu" data-id="daelim">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🏛️ 대림창고 갤러리</h3>
+        <p class="card__sum">1970년대 정미소를 개조한 붉은 벽돌 창고. 카페 안에서 두 달마다 바뀌는 기획전을 무료로 본다.</p>
+        <p class="card__tip">💡 성수이로 78 · 11:00~22:00 · 시그니처 라떼, 브런치 플레이트. 전시 있는 카페라 전시 기록 글에도 같이 넣기 좋아. 오후 햇살이 통창으로 들어오는 2~3시가 사진 제일 잘 나와.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/대림창고%20갤러리" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="daelim" aria-pressed="false" aria-label="대림창고 갤러리 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="seongsu" data-id="cheonsang">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🌿 천상가옥</h3>
+        <p class="card__sum">성수연방 3층, 유리 천장 아래 식물 가득한 플랜테리어 카페. 겨울에도 초록이 많아 사진이 밝게 나와.</p>
+        <p class="card__tip">💡 성수이로14길 14 A동 3층 · 11:00~21:30(라스트오더 21:00) · 시그니처 페퍼허니(후추 크림커피). 주차 불가라 지하철로. 주말엔 웨이팅 시스템이 따로 없어서 11시 오픈에 맞춰 가는 게 편해.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/천상가옥" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="cheonsang" aria-pressed="false" aria-label="천상가옥 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="seongsu" data-id="fiveso7">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🥞 5to7 성수본점</h3>
+        <p class="card__sum">수플레 팬케이크 전문점. 2층 채광 좋은 테라스, 3층 루프탑까지 있어 서울숲 산책과 묶기 좋아.</p>
+        <p class="card__tip">💡 서울숲2길 44-13 · 12:00~21:00 · 딸기 수플레 22,000원, 말차라떼. 수플레는 주문 후 20분 걸리니 도착하자마자 주문해. 예약은 안 받아. 서울숲역 도보 5분.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/5to7%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="fiveso7" aria-pressed="false" aria-label="5to7 성수 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="jongno" data-id="pna">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🏯 피엔에이 서촌</h3>
+        <p class="card__sum">4층 통창으로 서촌 한옥 지붕이 액자처럼 걸리고, 5층은 루프탑. 파티세리 후르츠 × 애쉬애쉬웍스 협업 공간.</p>
+        <p class="card__tip">💡 효자로7길 9 4~5층 · 평일 11:30~21:00, 주말 08:00~ · 설궁 아인슈페너 7,000원(눈 덮인 경복궁을 형상화). 겨울 오후 3~4시 빛이 제일 예뻐. 경복궁역 3번 출구 도보 10분.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/피엔에이%20서촌" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="pna" aria-pressed="false" aria-label="피엔에이 서촌 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="jongno" data-id="archivist">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🥛 아키비스트 서촌</h3>
+        <p class="card__sum">서울 3대 아인슈페너로 불리는 집. 크림이 무너지지 않게 쫀쫀하게 올라오는 걸로 유명해.</p>
+        <p class="card__tip">💡 효자로13길 52 · 10:00~20:30(주말 21:00) · 아인슈페너. 추운 날엔 핫으로. 좁고 조용한 편이라 원고 쓰기보다 사진·기록용. 국립민속박물관 전시 보고 내려오는 코스에 넣기 좋아.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/아키비스트%20서촌" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="archivist" aria-pressed="false" aria-label="아키비스트 서촌 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="myeongdong" data-id="eulji">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">☎️ 을지다방</h3>
+        <p class="card__sum">1985년부터 이어진 진짜 다방. 주황 꽃무늬 소파, 손글씨 가격표, 다이얼 전화기까지 그대로.</p>
+        <p class="card__tip">💡 중구 을지로 124-1 2층 · 월~토 06:00~21:00, 일 09:00~20:00 · 쌍화차 6,000원(노른자 넣을지 물어봄). 오전 9~11시가 한적해서 사진 찍기 좋아. 같은 이름 다방이 근처에 하나 더 있으니 주소 확인. 을지로3가역 10번 출구 44m.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/을지다방" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="eulji" aria-pressed="false" aria-label="을지다방 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="jamsil" data-id="cinnamon">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">강남·잠실</span>
+        </div>
+        <h3 class="card__title">🏞️ 카페시나몬</h3>
+        <p class="card__sum">석촌호수 동호 바로 앞 통창 카페. 아침마다 굽는 시나몬롤과 3시까지 브런치.</p>
+        <p class="card__tip">💡 석촌호수로 258 101호 · 10:30~22:30(라스트오더 22:00) · 시나몬롤·블루베리 레몬롤 6,500원, 2시간 무료 주차. 호수 산책하고 들어오기 딱 좋고, 겨울엔 창가 자리가 따뜻해.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/카페시나몬%20잠실" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="cinnamon" aria-pressed="false" aria-label="카페시나몬 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cafe" data-region="jamsil" data-id="vgg">
+        <div class="card__top">
+          <span class="badge badge--cafe">카페</span>
+          <span class="region">강남·잠실</span>
+        </div>
+        <h3 class="card__title">🪟 VGG</h3>
+        <p class="card__sum">석촌호수와 롯데월드타워가 한 프레임에 들어오는 통창 카페. 40석 넘게 넓어서 대화하기 편해.</p>
+        <p class="card__tip">💡 석촌호수로 290 3층 · 11:00~22:50, 금·토·일은 24:00까지 · 카페라떼 6,500원, 크로플. 해 지고 롯데타워 불 들어올 때가 하이라이트 — 야경 글감으로 좋아.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/VGG%20석촌호수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="vgg" aria-pressed="false" aria-label="VGG 찜하기">♥</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────── 맛집 ───────── -->
+  <section class="group" data-group="food">
+    <h2 class="group__h"><span class="bar"></span>서울 맛집<span class="group__n">0</span></h2>
+    <div class="grid">
+
+      <article class="card" data-cat="food" data-region="seongsu" data-id="gamjatang">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🍲 소문난성수감자탕</h3>
+        <p class="card__sum">1983년부터 연무장길에서 24시간. 돼지등뼈와 감자, 시래기를 넣고 끓인 감자탕.</p>
+        <p class="card__tip">💡 연무장길 45 (별관 연무장7길 4) · 24시간 연중무휴 · 감자탕 소 32,000원, 혼자면 감자국 12,000원. 예약은 안 되고 포장은 돼. 샤넬 팝업하고 나온 저녁에 시간 상관없이 갈 수 있는 게 제일 큰 장점.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/소문난성수감자탕" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="gamjatang" aria-pressed="false" aria-label="소문난성수감자탕 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="seongsu" data-id="italgooksi">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🍝 이태리국시 성수</h3>
+        <p class="card__sum">숯불대창돌솥파스타로 유명한 곳. 깻잎카프레제 같은 한국식 변주가 사진발도 잘 받아.</p>
+        <p class="card__tip">💡 뚝섬역 도보 160m · 숯불대창돌솥파스타 26,500원, 깻잎카프레제 15,000원 · 네이버·캐치테이블 예약 가능. 방문자 리뷰 1.4만 건이라 주말 점심은 예약하고 가. 15:00~17:00 브레이크.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/이태리국시%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="italgooksi" aria-pressed="false" aria-label="이태리국시 성수 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="seongsu" data-id="gyewol">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">성수·건대</span>
+        </div>
+        <h3 class="card__title">🍜 계월</h3>
+        <p class="card__sum">미쉐린 빕 구르망에 오른 닭곰탕집. 바 8석이 전부인 작은 가게라 대기를 각오해야 해.</p>
+        <p class="card__tip">💡 성덕정3길 8 · 11:00~21:00 (15:00~17:00 쉼) · 백곰탕 11,000원, 홍곰탕 12,000원. 점심 한정 닭무침·닭수육 8,000원. 성수에서 제일 진한 국물 — 추운 날 오전 11시 오픈런 추천.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/계월%20성수" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="gyewol" aria-pressed="false" aria-label="계월 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="myeongdong" data-id="kyoja">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">🥟 명동교자 본점</h3>
+        <p class="card__sum">1966년부터. 닭 육수 칼국수와 얇은 피 만두, 마늘 향 센 김치. 명동 오면 결국 여기.</p>
+        <p class="card__tip">💡 퇴계로 129 (명동역 8번 출구 앞) · 10:30~21:00(라스트오더 20:30) · 칼국수 12,000원, 만두 13,000원 · 약 420석이라 줄이 빨리 빠져. 합석이 기본이야. 피롤츠 회현점과 도보 10분 거리.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/명동교자%20본점" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="kyoja" aria-pressed="false" aria-label="명동교자 본점 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="myeongdong" data-id="hadongkwan">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">🥣 하동관 명동본점</h3>
+        <p class="card__sum">1939년부터 이어 온 곰탕집. 맑은 국물에 양지·양이 넉넉한 '특'이 시그니처.</p>
+        <p class="card__tip">💡 명동9길 12 · 월~토 07:00~16:00, 일 휴무 · 곰탕 19,000원, 수육 40,000원. 그날 준비한 양이 떨어지면 일찍 닫아서 보통 15시쯤 마감 — 아침 일정으로 넣어. 사진은 국물 클로즈업이 잘 나와.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/하동관%20명동본점" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="hadongkwan" aria-pressed="false" aria-label="하동관 명동본점 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="myeongdong" data-id="bugeo">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">명동·시청</span>
+        </div>
+        <h3 class="card__title">🐟 무교동북어국집</h3>
+        <p class="card__sum">북어해장국 한 가지만 파는 집. 국물과 밥은 리필되고, 메뉴가 하나라 고민이 없어.</p>
+        <p class="card__tip">💡 을지로1길 38 · 월~금 07:00~20:00 (휴무 공지 확인) · 북어해장국 11,000원. 술 마신 다음 날 아침이나, 광화문 마켓·빛초롱 보고 늦게 나온 다음날에 딱. 12월 7·14·21일 휴무로 올라와 있었어.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/무교동북어국집" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="bugeo" aria-pressed="false" aria-label="무교동북어국집 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="jongno" data-id="nakji">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">광화문·종로</span>
+        </div>
+        <h3 class="card__title">🌶️ 무교동낙지</h3>
+        <p class="card__sum">광화문 직장인들이 점심에 몰리는 낙지볶음 노포. 산낙지로 볶아 통통하고 양념이 자작해.</p>
+        <p class="card__tip">💡 종로3길 30 원일빌딩 1층 · 10:00~22:00 · 낙지볶음 1인 13,000원(2인 25,000원), 낙지비빔밥 11,000원. 우동사리로 한 번, 남은 양념에 공기밥+김가루로 한 번 더 — 이 두 번이 이 집의 맛. 광화문역 2·3번 출구.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/무교동낙지" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="nakji" aria-pressed="false" aria-label="무교동낙지 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="jamsil" data-id="dandi">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">강남·잠실</span>
+        </div>
+        <h3 class="card__title">🔥 단디</h3>
+        <p class="card__sum">직화로 구운 대창을 밥 위에 올린 호르몬동. 잠실 호르몬동 열풍을 만든 집.</p>
+        <p class="card__tip">💡 백제고분로45길 7 · 11:30~21:30(브레이크 있음) · 호르몬동 1만 원대, 사케동. 비비지 말고 대창과 고추냉이를 밥에 얹어 먹는 게 정석. 캐치테이블 예약 되고 재료 소진이 빨라 7시 전 도착 추천.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/단디%20송리단길" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="dandi" aria-pressed="false" aria-label="단디 찜하기">♥</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-region="jamsil" data-id="oreno">
+        <div class="card__top">
+          <span class="badge badge--food">맛집</span>
+          <span class="region">강남·잠실</span>
+        </div>
+        <h3 class="card__title">🍥 오레노라멘 송파점</h3>
+        <p class="card__sum">닭육수를 진하게 졸인 토리빠이탄에 유자 향을 살짝. 송리단길에서 줄 서는 라멘집.</p>
+        <p class="card__tip">💡 백제고분로45길 17-3 · 11:30~15:00, 17:00~21:00 · 토리빠이탄 1만 원 안팎, 차슈 추가 3,000원. 주말엔 30분 이상 기다려서 오픈 10분 전 도착이 답. 석촌호수 산책 전 점심으로.</p>
+        <div class="card__foot">
+          <a class="map" href="https://map.naver.com/v5/search/오레노라멘%20송파점" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <button class="fav" type="button" data-id="oreno" aria-pressed="false" aria-label="오레노라멘 송파점 찜하기">♥</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="empty" id="empty">
+    <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" style="width:38px;height:38px">
+      <circle cx="32" cy="30" r="19" fill="#8FD3F4"/>
+      <circle cx="25" cy="28" r="2.4" fill="#1B4A66"/>
+      <circle cx="39" cy="28" r="2.4" fill="#1B4A66"/>
+      <path d="M28 36c2 1.6 6 1.6 8 0" stroke="#1B4A66" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p id="emptyText">조건에 맞는 곳이 없어. 칩을 하나 풀어 볼까?</p>
+  </div>
+
+  <div class="foot">
+    <p>지도는 네이버 지도로 열리고, 찜은 이 기기에 저장돼. 기간·영업시간·휴무는 바뀌니 방문 전에 카드의 지도 링크로 한 번 확인해 줘.</p>
+    <p class="ask-note">＋ 갈 곳 하나 더 담기 — 피클 앱의 '베카의 서울 라운지'에서 말하면 돼.</p>
+    <a class="back" href="index.html">← 지니 대시보드로</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = function(id){ return 'seoul_lounge_fav_' + id; };
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  var state = { cat:'all', region:'all' };
+
+  /* ── 찜 상태 복원 ── */
+  cards.forEach(function(card){
+    var id = card.dataset.id;
+    var btn = card.querySelector('.fav');
+    if(!id || !btn) return;
+    if(localStorage.getItem(KEY(id)) === '1'){
+      btn.setAttribute('aria-pressed','true');
+      card.dataset.fav = '1';
+    }
+  });
+
+  /* ── 필터 ── */
+  function apply(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = state.cat === 'all'
+        || (state.cat === 'fav' ? card.dataset.fav === '1' : card.dataset.cat === state.cat);
+      var regionOk = state.region === 'all' || card.dataset.region === state.region;
+      var show = catOk && regionOk;
+      card.classList.toggle('is-hidden', !show);
+      if(show) visible++;
+    });
+
+    groups.forEach(function(g){
+      var shown = g.querySelectorAll('.card:not(.is-hidden)').length;
+      g.style.display = shown ? '' : 'none';
+      var n = g.querySelector('.group__n');
+      if(n) n.textContent = shown;
+    });
+
+    document.getElementById('count').textContent = visible;
+    var regionName = { all:'서울 전체', seongsu:'성수·건대', myeongdong:'명동·시청', jongno:'광화문·종로', jamsil:'강남·잠실' }[state.region];
+    var catName = { all:'전체', schedule:'내 일정·협찬', free:'무료 전시·팝업', cafe:'카페', food:'맛집', fav:'찜한 곳' }[state.cat];
+    document.getElementById('state').textContent = regionName + ' · ' + catName;
+
+    var empty = document.getElementById('empty');
+    var text = document.getElementById('emptyText');
+    if(visible === 0){
+      empty.classList.add('is-on');
+      text.textContent = state.cat === 'fav'
+        ? '아직 찜한 곳이 없어. 카드 오른쪽 ♥를 눌러 담아 두면 여기 모여.'
+        : '이 조합에는 아직 담긴 곳이 없어. 지역이나 카테고리 칩을 하나 풀어 볼까?';
+    } else {
+      empty.classList.remove('is-on');
+    }
+
+    [].forEach.call(document.querySelectorAll('.chip[data-cat]'), function(chip){
+      chip.classList.toggle('is-on', chip.dataset.cat === state.cat);
+    });
+    [].forEach.call(document.querySelectorAll('.pin'), function(pin){
+      pin.setAttribute('aria-pressed', pin.dataset.jump === state.cat ? 'true' : 'false');
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('.chip[data-region]'), function(chip){
+    chip.addEventListener('click', function(){
+      state.region = chip.dataset.region;
+      [].forEach.call(document.querySelectorAll('.chip[data-region]'), function(c){
+        c.classList.toggle('is-on', c === chip);
+      });
+      apply();
+    });
+  });
+
+  [].forEach.call(document.querySelectorAll('.chip[data-cat]'), function(chip){
+    chip.addEventListener('click', function(){
+      state.cat = chip.dataset.cat;
+      apply();
+    });
+  });
+
+  /* ── 사진 위 핀 ── */
+  [].forEach.call(document.querySelectorAll('.pin'), function(pin){
+    pin.addEventListener('click', function(){
+      state.cat = pin.dataset.jump;
+      apply();
+      var target = document.getElementById('count');
+      if(target && target.scrollIntoView){
+        target.parentElement.parentElement.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    });
+  });
+
+  /* ── 찜 토글 ── */
+  cards.forEach(function(card){
+    var id = card.dataset.id;
+    var btn = card.querySelector('.fav');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        card.dataset.fav = '0';
+        localStorage.removeItem(KEY(id));
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        card.dataset.fav = '1';
+        localStorage.setItem(KEY(id), '1');
+      }
+      if(state.cat === 'fav') apply();
+    });
+  });
+
+  /* ── 눈 ── */
+  var snow = document.getElementById('snow');
+  if(snow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(var i=0;i<16;i++){
+      var flake = document.createElement('i');
+      flake.style.left = (3 + Math.random()*94) + '%';
+      flake.style.setProperty('--d', (7 + Math.random()*7).toFixed(1) + 's');
+      flake.style.setProperty('--delay', '-' + (Math.random()*9).toFixed(1) + 's');
+      var size = 2 + Math.random()*3;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.opacity = (0.45 + Math.random()*0.45).toFixed(2);
+      snow.appendChild(flake);
+    }
+  }
+
+  apply();
+})();
+</script>
+</body>
+</html>

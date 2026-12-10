@@ -1,0 +1,27 @@
+{
+  "name": "베카의 서울 라운지",
+  "short_name": "서울 라운지",
+  "description": "12월 서울 3주 — 확정 일정과 협찬, 연말 빛축제, 성수 카페, 국물 맛집을 한 화면에 모은 라운지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "seoul-lounge.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF5EA",
+  "theme_color": "#FBF5EA",
+  "icons": [
+    {
+      "src": "assets/seoul-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/seoul-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
