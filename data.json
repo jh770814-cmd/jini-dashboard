@@ -16,14 +16,14 @@
       {
         "id": "weekday",
         "label": "주중 목표",
-        "target": 400,
+        "target": 600,
         "tone": "sky",
         "hint": "월~금 하루 방문자"
       },
       {
         "id": "weekend",
         "label": "주말 목표",
-        "target": 500,
+        "target": 600,
         "tone": "peach",
         "hint": "토·일 하루 방문자"
       },
