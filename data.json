@@ -102,8 +102,8 @@
       },
       {
         "platform": "슈퍼멤버스",
-        "grade": "Black 승급일 (1/1)",
-        "detail": "54,275위 · 상위 4% 오늘 승급 확인!",
+        "grade": "Black",
+        "detail": "1/1 Black 승급 완료! · 패널티 0회",
         "icon": "⭐"
       },
       {
@@ -180,11 +180,11 @@
   ],
   "todosDefault": [
     {
-      "text": "오늘(1/1) 슈퍼멤버스 Black 승급 확인하기",
+      "text": "'수협구내식당' 새 댓글 5건 답글 달기",
       "done": false
     },
     {
-      "text": "'수협구내식당' 새 댓글 5건 답글 달기",
+      "text": "슈퍼멤버스 Black 서울 체험단 둘러보기",
       "done": false
     },
     {
